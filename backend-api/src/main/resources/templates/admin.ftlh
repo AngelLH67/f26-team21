@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -95,9 +94,18 @@
                     <strong>Overview</strong>
                 </div>
 
-                <span class="admin-account-icon" aria-label="Administrator">
-                    <i data-lucide="shield-check"></i>
-                </span>
+                <div class="topbar-actions">
+                    <span class="admin-account-icon" aria-label="Administrator">
+                        <i data-lucide="shield-check"></i>
+                    </span>
+
+                    <form action="/admin/logout" method="POST">
+                        <button type="submit" class="logout-button">
+                            <i data-lucide="log-out"></i>
+                            Log Out
+                        </button>
+                    </form>
+                </div>
             </div>
 
             <section class="admin-welcome">
@@ -277,5 +285,6 @@
     </script>
 
 </body>
+
 </html>
 ```
