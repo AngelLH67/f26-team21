@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -27,25 +26,20 @@
             </div>
 
             <div class="auth-heading">
-                <h2>Welcome Back!</h2>
+                <h2>Welcome!</h2>
                 <p>Choose your account type to continue.</p>
             </div>
 
             <div class="account-options">
 
-                <button type="button"
-                        class="account-option selected"
-                        id="studentOption"
-                        onclick="selectAccount('student')">
+                <button type="button" class="account-option selected" id="studentOption"
+                    onclick="selectAccount('student')">
 
                     <i data-lucide="graduation-cap"></i>
                     <span>Student</span>
                 </button>
 
-                <button type="button"
-                        class="account-option"
-                        id="adminOption"
-                        onclick="selectAccount('admin')">
+                <button type="button" class="account-option" id="adminOption" onclick="selectAccount('admin')">
 
                     <i data-lucide="shield-check"></i>
                     <span>Admin</span>
@@ -53,32 +47,24 @@
 
             </div>
 
-            <form id="loginForm">
+            <#if error??>
+                <p class="login-error">${error}</p>
+            </#if>
+            <form id="loginForm" action="/admin/login" method="POST">
 
-                <input type="hidden"
-                       id="accountType"
-                       name="accountType"
-                       value="student">
+                <input type="hidden" id="accountType" name="accountType" value="student">
 
                 <div class="form-group">
                     <label for="email">Email Address</label>
-                    <input type="email"
-                           id="email"
-                           name="email"
-                           placeholder="Enter your email"
-                           required>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
                 </div>
 
                 <div class="form-group">
                     <label for="password">Password</label>
-                    <input type="password"
-                           id="password"
-                           name="password"
-                           placeholder="Enter your password"
-                           required>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
                 </div>
 
-                <button type="button" class="login-button">
+                <button type="submit" class="login-button">
                     Log In
                 </button>
 
@@ -124,7 +110,16 @@
                 window.lucide.createIcons();
             }
         });
+
+        document.getElementById("loginForm").addEventListener("submit", function (event) {
+            if (document.getElementById("accountType").value === "student") {
+                event.preventDefault();
+                alert("Student login is not available yet.");
+            }
+        });
+
     </script>
 
 </body>
+
 </html>

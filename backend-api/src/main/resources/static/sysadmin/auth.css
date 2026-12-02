@@ -187,3 +187,14 @@ body.auth-page {
         padding: 28px 22px;
     }
 }
+
+.login-error {
+    color: #b42318;
+    background-color: #fef3f2;
+    border: 1px solid #fecdca;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 15px;
+}

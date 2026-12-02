@@ -1,8 +1,7 @@
 
 package com.studymatch.backend_api.entity;
 
-import java.time.LocalDateTime;
-
+import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -13,12 +12,13 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.JoinTable;
-import jakarta.persistence.JoinColumn;
 
 @Entity
 @Table(name = "students")
@@ -43,7 +43,7 @@ public class Student {
     @Column(nullable = false)
     private String password;
 
-    private LocalDateTime registrationDate;
+    private LocalDate registrationDate;
 
     private String studyPreferences;
 
@@ -64,22 +64,30 @@ public class Student {
         name = "student_courses",
         joinColumns = @JoinColumn(name = "student_id"),
         inverseJoinColumns = @JoinColumn(name = "course_id")
-)
-private Set<Course> courses = new HashSet<>();
+    
+    )
+    private Set<Course> courses = new HashSet<>();
 
 
     public Student() {
     }
 
     public Student(String name, String email, String password,
-                   LocalDateTime registrationDate, String studyPreferences,
-                   String availability) {
+               LocalDate registrationDate, String studyPreferences,
+               String availability) {
         this.name = name;
         this.email = email;
         this.password = password;
         this.registrationDate = registrationDate;
         this.studyPreferences = studyPreferences;
         this.availability = availability;
+    }
+
+    @PrePersist
+    public void setRegistrationDateBeforeSaving() {
+        if (registrationDate == null) {
+            registrationDate = LocalDate.now();
+        }
     }
 
     public Long getId() {
@@ -114,11 +122,11 @@ private Set<Course> courses = new HashSet<>();
         this.password = password;
     }
 
-    public LocalDateTime getRegistrationDate() {
+    public LocalDate getRegistrationDate() {
         return registrationDate;
     }
 
-    public void setRegistrationDate(LocalDateTime registrationDate) {
+    public void setRegistrationDate(LocalDate registrationDate) {
         this.registrationDate = registrationDate;
     }
 

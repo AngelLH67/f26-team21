@@ -26,6 +26,10 @@ public class AdminService {
         return adminRepository.findById(id);
     }
 
+    public Optional<Admin> getAdminByEmail(String email) {
+        return adminRepository.findByEmail(email);
+    }
+
     public Admin saveAdmin(Admin admin) {
         return adminRepository.save(admin);
     }
