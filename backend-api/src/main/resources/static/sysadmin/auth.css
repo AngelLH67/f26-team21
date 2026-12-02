@@ -1,0 +1,189 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body.auth-page {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: #E8EDE5;
+    color: #303A31;
+}
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 650px;
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.auth-brand {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: #E8EDE5;
+    color: #526654;
+    border-radius: 14px;
+}
+
+.auth-brand h1 {
+    margin: 12px 0 5px;
+    color: #526654;
+    font-size: 28px;
+}
+
+.auth-brand p,
+.auth-heading p {
+    color: #788078;
+    font-size: 14px;
+}
+
+.auth-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.auth-heading h2 {
+    margin-bottom: 8px;
+    font-size: 23px;
+}
+
+.account-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.account-option {
+    padding: 16px;
+    border: 1px solid #DDE3DB;
+    border-radius: 10px;
+    background: white;
+    color: #526654;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+.account-option:hover {
+    border-color: #526654;
+    background: #F5F7F4;
+}
+
+.account-option.selected {
+    border: 2px solid #526654;
+    background: #E8EDE5;
+}
+
+.account-option svg {
+    width: 25px;
+    height: 25px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #DDE3DB;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #526654;
+}
+
+.login-button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 8px;
+    background: #526654;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.login-button:hover {
+    background: #405343;
+}
+
+.signup-section {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+.signup-section p {
+    display: inline;
+    color: #788078;
+}
+
+.signup-section a {
+    color: #526654;
+    font-weight: bold;
+    text-decoration: none;
+    margin-left: 4px;
+}
+
+.signup-section a:hover {
+    text-decoration: underline;
+}
+
+.admin-note {
+    margin-top: 25px;
+    text-align: center;
+    color: #788078;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.auth-footer {
+    margin-top: 22px;
+    color: #788078;
+    font-size: 12px;
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 28px 22px;
+    }
+}
