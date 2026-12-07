@@ -2,7 +2,7 @@
 
 # UML Class Diagram
 
-![Class Diagram](../docs/smuml-class.png)
+![Class Diagram](../docs/smuml-class-v2.png)
 
 ## Deployment
 
@@ -251,6 +251,82 @@ PUT `/api/students/1`
 ```
 
 The current implementation updates availability through the student profile endpoint.
+
+## MVC Implementation Mapping
+
+The StudyMatch backend follows the Model-View-Controller (MVC) architecture. Controllers handle user requests, services manage application logic, repositories communicate with the database, entities represent stored data, and FreeMarker templates provide the user interface.
+
+### US-1 — Create a Student Profile
+- **Controllers:** `StudentMvcController`, `StudentUIController`, `StudentController`
+- **Service:** `StudentService`
+- **Repository:** `StudentRepository`
+- **Entity:** `Student`
+- **Views:** `create-profile.ftlh`, `edit-profile.ftlh`
+
+### US-2 — Add Courses
+- **Controllers:** `StudentMvcController`, `CourseUIController`, `StudentController`
+- **Services:** `StudentService`, `CourseService`
+- **Repositories:** `StudentRepository`, `CourseRepository`
+- **Entities:** `Student`, `Course`
+- **View:** `add-courses.ftlh`
+
+### US-3 — Browse Study Groups
+- **Controllers:** `StudyGroupMvcController`, `StudyGroupController`
+- **Service:** `StudyGroupService`
+- **Repository:** `StudyGroupRepository`
+- **Entities:** `StudyGroup`, `Course`, `Student`
+- **View:** `study-groups.ftlh`
+
+### US-4 — Create and Join Study Groups
+- **Controllers:** `StudyGroupMvcController`, `StudyGroupController`
+- **Service:** `StudyGroupService`
+- **Repository:** `StudyGroupRepository`
+- **Entities:** `StudyGroup`, `Course`, `Student`
+- **View:** `create-group.ftlh`
+
+### US-5 — Enter Student Availability
+- **Controllers:** `StudentMvcController`, `StudentUIController`, `StudentController`
+- **Service:** `StudentService`
+- **Repository:** `StudentRepository`
+- **Entity:** `Student`
+- **View:** `edit-profile.ftlh`
+
+### US-6 — Remove Inappropriate Groups
+- **Controller:** `AdminUIController`
+- **Service:** `StudyGroupService`
+- **Repository:** `StudyGroupRepository`
+- **Entity:** `StudyGroup`
+- **View:** `study-groups.ftlh`
+
+### US-7 — Manage Course Listings
+- **Controllers:** `CourseUIController`, `CourseController`
+- **Service:** `CourseService`
+- **Repository:** `CourseRepository`
+- **Entity:** `Course`
+- **Views:** `manage-courses.ftlh`, `edit-course.ftlh`
+
+### US-8 — View Registered Users
+- **Controller:** `AdminUIController`
+- **Service:** `StudentService`
+- **Repository:** `StudentRepository`
+- **Entity:** `Student`
+- **View:** `registered-users.ftlh`
+
+### US-9 — Review Reported Users
+- **Controllers:** `AdminUIController`, `ReportController`
+- **Services:** `ReportService`, `StudentService`
+- **Repositories:** `ReportRepository`, `StudentRepository`
+- **Entities:** `Report`, `Student`, `StudyGroup`
+- **Views:** `reported-users.ftlh`, `review-report.ftlh`
+
+### Administrator Login and Logout
+- **Controllers:** `AuthPageController`, `AdminAuthController`
+- **Service:** `AdminService`
+- **Repository:** `AdminRepository`
+- **Entity:** `Admin`
+- **Views:** `login.ftlh`, `admin.ftlh`
+
+The administrator login page allows authorized administrators to authenticate and access the administrator dashboard. Administrators can log out when finished.
 
 ## Development and Testing
 
