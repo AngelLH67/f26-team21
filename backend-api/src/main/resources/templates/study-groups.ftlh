@@ -97,7 +97,6 @@
                 </span>
             </div>
 
-            <!-- PAGE INTRO -->
             <section class="courses-heading">
 
                 <span class="eyebrow">
@@ -114,7 +113,6 @@
 
             </section>
 
-            <!-- OVERVIEW -->
             <section class="courses-overview">
 
                 <div class="courses-overview-icon">
@@ -137,7 +135,6 @@
 
             </section>
 
-            <!-- GROUP DIRECTORY -->
             <section class="courses-list-section">
 
                 <div class="courses-results-heading">
@@ -152,7 +149,6 @@
                     </span>
                 </div>
 
-                <!-- SEARCH -->
                 <div class="registered-users-search">
                     <i data-lucide="search"></i>
 
@@ -166,10 +162,10 @@
                     </select>
                 </div>
 
-                <!-- TABLE -->
                 <div class="registered-users-table-wrap">
 
                     <table class="registered-users-table">
+
                         <thead>
                             <tr>
                                 <th>Group Name</th>
@@ -181,11 +177,16 @@
                         </thead>
 
                         <tbody id="studyGroupsList">
+
                             <#if groups?has_content>
+
                                 <#list groups as group>
+
                                     <tr class="group-row">
 
-                                        <td>${group.groupName!"Unnamed Group"}</td>
+                                        <td>
+                                            ${group.groupName!"Unnamed Group"}
+                                        </td>
 
                                         <td>
                                             <#if group.course??>
@@ -204,30 +205,44 @@
                                         </td>
 
                                         <td>
-                                            <span class="moderation-status ${group.status?trim?lower_case}">
-                                                ${group.status?upper_case}
+                                            <span class="moderation-status ${(group.status!" ACTIVE")?trim?lower_case}">
+                                                ${(group.status!"ACTIVE")?trim?upper_case}
                                             </span>
                                         </td>
 
                                         <td>
-                                            <#if group.status?? && group.status?trim?upper_case=="REPORTED">
-                                                <button type="button" class="moderation-status reported"
-                                                    onclick="removeGroup('${group.id?c}')">
-                                                    Remove
-                                                </button>
+
+                                            <#if (group.status!"")?trim?upper_case=="REPORTED">
+
+                                                <form action="/study-groups/${group.id?c}/delete" method="POST"
+                                                    onsubmit="return confirm('Are you sure you want to remove this study group?');">
+
+                                                    <button type="submit" class="moderation-status reported">
+                                                        Remove
+                                                    </button>
+
+                                                </form>
+
                                                 <#else>
+
                                                     <span class="moderation-status active">
                                                         No action needed
                                                     </span>
+
                                             </#if>
+
                                         </td>
 
                                     </tr>
+
                                 </#list>
+
                                 <#else>
+
                                     <tr>
                                         <td colspan="5">No study groups found.</td>
                                     </tr>
+
                             </#if>
 
                             <tr id="noGroupsFound" hidden>
@@ -235,6 +250,7 @@
                             </tr>
 
                         </tbody>
+
                     </table>
 
                 </div>
@@ -250,8 +266,8 @@
 
     </div>
 
-    <!-- SEARCH SCRIPT -->
     <script>
+
         document.addEventListener("DOMContentLoaded", function () {
 
             if (window.lucide) {
@@ -310,6 +326,7 @@
             filterGroups();
 
         });
+
     </script>
 
 </body>

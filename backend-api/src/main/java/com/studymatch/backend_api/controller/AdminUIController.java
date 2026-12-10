@@ -54,4 +54,10 @@ public class AdminUIController {
         model.addAttribute("groups", studyGroupService.getAllStudyGroups());
         return "study-groups";
     }
+
+    @PostMapping("/study-groups/{id}/delete")
+public String deleteStudyGroup(@PathVariable Long id) {
+    studyGroupService.deleteStudyGroup(id);
+    return "redirect:/study-groups";
+}
 }

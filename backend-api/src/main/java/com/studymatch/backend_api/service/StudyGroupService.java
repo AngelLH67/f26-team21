@@ -17,6 +17,7 @@ import com.studymatch.backend_api.entity.Course;
 import com.studymatch.backend_api.entity.Student;
 import com.studymatch.backend_api.entity.StudyGroup;
 import com.studymatch.backend_api.repository.CourseRepository;
+import com.studymatch.backend_api.repository.ReportRepository;
 import com.studymatch.backend_api.repository.StudentRepository;
 import com.studymatch.backend_api.repository.StudyGroupRepository;
 
@@ -26,14 +27,17 @@ public class StudyGroupService {
     private final StudyGroupRepository studyGroupRepository;
     private final StudentRepository studentRepository;
     private final CourseRepository courseRepository;
+    private final ReportRepository reportRepository;
 
     
     public StudyGroupService(StudyGroupRepository studyGroupRepository,
                              StudentRepository studentRepository,
-                             CourseRepository courseRepository) {
+                             CourseRepository courseRepository,
+                             ReportRepository reportRepository) {
         this.studyGroupRepository = studyGroupRepository;
         this.studentRepository = studentRepository;
         this.courseRepository = courseRepository;
+        this.reportRepository = reportRepository;
     }
 
 
@@ -90,14 +94,29 @@ public class StudyGroupService {
     }
 
 
-    public boolean deleteStudyGroup(Long id) {
-        if (studyGroupRepository.existsById(id)) {
-            studyGroupRepository.deleteById(id);
-            return true;
-        }
+    @Transactional
+public boolean deleteStudyGroup(Long id) {
 
+    Optional<StudyGroup> groupOptional =
+            studyGroupRepository.findById(id);
+
+    if (groupOptional.isEmpty()) {
         return false;
     }
+
+    StudyGroup group = groupOptional.get();
+
+    // Remove reports associated with this study group
+    reportRepository.deleteByStudyGroup_Id(id);
+
+    // Remove student memberships
+    group.getMembers().clear();
+
+    // Delete the study group
+    studyGroupRepository.delete(group);
+
+    return true;
+}
     
     @Transactional
     public boolean joinStudyGroup(Long groupId, Long studentId) {

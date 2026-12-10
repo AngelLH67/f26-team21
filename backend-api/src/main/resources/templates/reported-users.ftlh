@@ -45,10 +45,12 @@
                         Course Listings
                     </a>
 
-                    <a href="/remove-groups" class="nav-link">
+
+                    <a href="/study-groups" class="nav-link">
                         <i data-lucide="messages-square"></i>
                         Study Groups
                     </a>
+
 
                     <a href="/reported-users" class="nav-link active" aria-current="page">
                         <i data-lucide="shield-alert"></i>
@@ -441,13 +443,8 @@
                     return;
                 }
 
-                const row = Array.from(
-                    document.querySelectorAll(".report-row")
-                ).find(function (row) {
-                    return row.querySelector(
-                        'button[onclick="openReport(' + currentReportId + ')"]'
-                    );
-                });
+                const source = document.getElementById("report-" + currentReportId);
+                const row = source ? source.closest(".report-row") : null;
 
                 if (row) {
 
@@ -456,8 +453,6 @@
                     status.textContent = "Viewed";
                     status.classList.remove("pending");
                     status.classList.add("viewed");
-
-                    const source = document.getElementById("report-" + currentReportId);
 
                     if (source) {
                         const statusParagraph = source.querySelector("p:last-child");
