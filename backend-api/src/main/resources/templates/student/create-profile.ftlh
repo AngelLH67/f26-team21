@@ -17,7 +17,7 @@
         <!-- SIDEBAR -->
         <aside class="sidebar">
 
-            <a href="index.html" class="brand">
+            <a href="/student/dashboard" class="brand">
                 <span class="brand-icon">
                     <i data-lucide="sprout"></i>
                 </span>
@@ -29,27 +29,27 @@
                 <p class="sidebar-label">WORKSPACE</p>
 
                 <nav class="sidebar-nav" aria-label="Main navigation">
-                    <a href="index.html" class="nav-link">
+                    <a href="/student/dashboard" class="nav-link">
                         <i data-lucide="layout-dashboard"></i>
                         Dashboard
                     </a>
 
-                    <a href="manage-courses.html" class="nav-link">
+                    <a href="/student/manage-courses" class="nav-link">
                         <i data-lucide="book-open"></i>
                         My Courses
                     </a>
 
-                    <a href="browse-students.html" class="nav-link">
+                    <a href="/student/browse-students" class="nav-link">
                         <i data-lucide="users-round"></i>
                         Find Students
                     </a>
 
-                    <a href="browse-groups.html" class="nav-link">
+                    <a href="/student/browse-groups" class="nav-link">
                         <i data-lucide="messages-square"></i>
                         Study Groups
                     </a>
 
-                    <a href="availability.html" class="nav-link">
+                    <a href="/student/availability" class="nav-link">
                         <i data-lucide="calendar-days"></i>
                         Availability
                     </a>
@@ -58,14 +58,14 @@
                 <p class="sidebar-label sidebar-label-spaced">MY ACCOUNT</p>
 
                 <nav class="sidebar-nav" aria-label="Account navigation">
-                    <a href="create-profile.html"
+                    <a href="/student/create-profile"
                        class="nav-link active"
                        aria-current="page">
                         <i data-lucide="user-round-plus"></i>
                         Create Profile
                     </a>
 
-                    <a href="edit-profile.html" class="nav-link">
+                    <a href="/student/edit-profile" class="nav-link">
                         <i data-lucide="user-round-pen"></i>
                         Edit Profile
                     </a>
@@ -95,7 +95,7 @@
                     <strong>Create Profile</strong>
                 </div>
 
-                <a href="edit-profile.html" class="profile-avatar"
+                <a href="/student/edit-profile" class="profile-avatar"
                    aria-label="Edit your profile">
                     <i data-lucide="user-round"></i>
                 </a>
@@ -131,18 +131,18 @@
                             <p>A little introduction goes a long way.</p>
                         </div>
                     </div>
-                    
+
                     <#if savedStudent??>
                         <p role="status" style="color: #426D4B;">
                             Profile created successfully!
                             Student ID: ${savedStudent.id}
                         </p>
 
-                        <a href="/student/edit-profile?id=${savedStudent.id?c}"
+                        <a href="/student/edit-profile"
                         style="color:#526654; font-weight:bold;">
                             Edit Your Profile
                         </a>
-                        <a href="/student/create-group?studentId=${savedStudent.id?c}"
+                        <a href="/student/create-group"
                            style="display:inline-block;
                                   margin-top:12px;
                                   color:#526654;
@@ -205,7 +205,7 @@
                                     minlength="8"
                                     required>
                             </div>
-  
+
                             <div class="profile-field">
                                 <label for="major">Major</label>
                                 <input
@@ -327,7 +327,7 @@
 
                         <!-- ACTIONS -->
                         <div class="profile-form-actions">
-                            <a href="index.html" class="profile-cancel">
+                            <a href="/student/dashboard" class="profile-cancel">
                                 Cancel
                             </a>
 

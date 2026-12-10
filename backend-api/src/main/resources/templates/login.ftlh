@@ -50,7 +50,7 @@
             <#if error??>
                 <p class="login-error">${error}</p>
             </#if>
-            <form id="loginForm" action="/admin/login" method="POST">
+            <form id="loginForm" action="/student/login" method="POST">
 
                 <input type="hidden" id="accountType" name="accountType" value="student">
 
@@ -92,6 +92,9 @@
 
             document.getElementById("accountType").value = type;
 
+            document.getElementById("loginForm").action =
+                type === "admin" ? "/admin/login" : "/student/login";
+
             document.getElementById("studentOption")
                 .classList.toggle("selected", type === "student");
 
@@ -111,12 +114,7 @@
             }
         });
 
-        document.getElementById("loginForm").addEventListener("submit", function (event) {
-            if (document.getElementById("accountType").value === "student") {
-                event.preventDefault();
-                alert("Student login is not available yet.");
-            }
-        });
+
 
     </script>
 

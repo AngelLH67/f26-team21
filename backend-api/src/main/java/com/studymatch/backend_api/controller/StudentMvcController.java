@@ -3,6 +3,8 @@ package com.studymatch.backend_api.controller;
 
 import com.studymatch.backend_api.entity.Student;
 import com.studymatch.backend_api.service.StudentService;
+import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpServletRequest;
 
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Controller;
@@ -26,13 +28,10 @@ public class StudentMvcController {
     // Display the Create Profile page
     @GetMapping("/create-profile")
     public String showCreateProfile(
-            @RequestParam(required = false) Long createdId,
-            Model model) {
+            HttpSession session) {
 
-        if (createdId != null) {
-            studentService.getStudentById(createdId)
-                    .ifPresent(student ->
-                            model.addAttribute("savedStudent", student));
+        if (StudentAuthController.activeStudentId(session) != null) {
+            return "redirect:/student/edit-profile";
         }
 
         return "student/create-profile";
@@ -50,7 +49,13 @@ public class StudentMvcController {
             @RequestParam String groupSize,
             @RequestParam(required = false, defaultValue = "") String bio,
             @RequestParam(required = false, defaultValue = "") String availability,
-            Model model) {
+            Model model,
+            HttpSession session,
+            HttpServletRequest request) {
+
+        if (StudentAuthController.activeStudentId(session) != null) {
+            return "redirect:/student/edit-profile";
+        }
 
         if (name.isBlank() || email.isBlank()
                 || password.isBlank()) {
@@ -63,7 +68,15 @@ public class StudentMvcController {
 
         student.setName(name.trim());
         student.setEmail(email.trim());
-        student.setPassword(password);
+        if (password.length() < 8 ||
+                password.getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 72) {
+            model.addAttribute("errorMessage",
+                    "Password must be at least 8 characters and no more than 72 bytes.");
+            return "student/create-profile";
+        }
+
+        student.setPassword(
+                StudentAuthController.PASSWORD_ENCODER.encode(password));
 
         student.setMajor(major);
         student.setClassYear(year);
@@ -75,8 +88,10 @@ public class StudentMvcController {
         try {
             Student savedStudent = studentService.saveStudent(student);
 
-            return "redirect:/student/create-profile?createdId="
-                    + savedStudent.getId();
+            StudentAuthController.startStudentSession(
+                    session, request, savedStudent.getId());
+
+            return "redirect:/student/dashboard";
 
         } catch (DataIntegrityViolationException exception) {
             model.addAttribute("errorMessage",
@@ -89,14 +104,14 @@ public class StudentMvcController {
     // Display the Edit Profile page using real database data
     @GetMapping("/edit-profile")
     public String showEditProfile(
-            @RequestParam(required = false) Long id,
             @RequestParam(required = false) String updated,
-            Model model) {
+            Model model,
+            HttpSession session) {
+
+        Long id = StudentAuthController.activeStudentId(session);
 
         if (id == null) {
-            model.addAttribute("errorMessage",
-                    "Please create a profile before editing.");
-            return "student/profile-error";
+            return "redirect:/login";
         }
 
         return studentService.getStudentById(id)
@@ -120,7 +135,6 @@ public class StudentMvcController {
     // Process the Edit Profile form
     @PostMapping("/edit-profile")
     public String updateProfile(
-            @RequestParam Long id,
             @RequestParam String name,
             @RequestParam String email,
             @RequestParam String major,
@@ -130,7 +144,14 @@ public class StudentMvcController {
             @RequestParam(required = false, defaultValue = "") String bio,
             @RequestParam(required = false, defaultValue = "") String availability,
             Model model,
-            RedirectAttributes redirectAttributes) {
+            RedirectAttributes redirectAttributes,
+            HttpSession session) {
+
+        Long id = StudentAuthController.activeStudentId(session);
+
+        if (id == null) {
+            return "redirect:/login";
+        }
 
         Student updatedStudent = new Student();
 
@@ -156,8 +177,6 @@ public class StudentMvcController {
         try {
             return studentService.updateStudent(id, updatedStudent)
                     .map(savedStudent -> {
-                        redirectAttributes.addAttribute(
-                                "id", savedStudent.getId());
                         redirectAttributes.addAttribute("updated", "true");
                         return "redirect:/student/edit-profile";
                     })
