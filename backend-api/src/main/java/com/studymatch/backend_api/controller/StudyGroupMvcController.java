@@ -2,6 +2,7 @@
 package com.studymatch.backend_api.controller;
 
 import java.time.LocalDateTime;
+import jakarta.servlet.http.HttpSession;
 import java.time.format.DateTimeParseException;
 
 import org.springframework.stereotype.Controller;
@@ -39,14 +40,14 @@ public class StudyGroupMvcController {
     // Display the Create Study Group page
     @GetMapping("/student/create-group")
     public String showCreateGroup(
-            @RequestParam(required = false) Long studentId,
             @RequestParam(required = false) Long createdId,
-            Model model) {
+            Model model,
+            HttpSession session) {
+
+        Long studentId = StudentAuthController.activeStudentId(session);
 
         if (studentId == null) {
-            model.addAttribute("errorMessage",
-                    "Please create a student profile first.");
-            return "student/profile-error";
+            return "redirect:/login";
         }
 
         Student student = studentService.getStudentById(studentId)
@@ -76,7 +77,6 @@ public class StudyGroupMvcController {
     // Save a new Study Group to Neon
     @PostMapping("/student/create-group")
     public String createGroup(
-            @RequestParam Long studentId,
             @RequestParam String groupName,
             @RequestParam Long courseId,
             @RequestParam String date,
@@ -84,7 +84,14 @@ public class StudyGroupMvcController {
             @RequestParam String location,
             @RequestParam String description,
             Model model,
-            RedirectAttributes redirectAttributes) {
+            RedirectAttributes redirectAttributes,
+            HttpSession session) {
+
+        Long studentId = StudentAuthController.activeStudentId(session);
+
+        if (studentId == null) {
+            return "redirect:/login";
+        }
 
         Student student = studentService.getStudentById(studentId)
                 .orElse(null);
@@ -151,8 +158,6 @@ public class StudyGroupMvcController {
         try {
             StudyGroup saved = studyGroupService.saveStudyGroup(group);
 
-            redirectAttributes.addAttribute(
-                    "studentId", student.getId());
             redirectAttributes.addAttribute(
                     "createdId", saved.getId());
 

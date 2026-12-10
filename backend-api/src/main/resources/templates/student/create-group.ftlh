@@ -35,12 +35,9 @@
 
                 <nav class="sidebar-nav" aria-label="Main navigation">
 
-                    <a href="/student/create-profile" class="nav-link">
-                        <i data-lucide="user-round-plus"></i>
-                        Create Profile
-                    </a>
 
-                    <a href="/student/edit-profile?id=${student.id?c}"
+
+                    <a href="/student/edit-profile"
                        class="nav-link">
                         <i data-lucide="user-round-pen"></i>
                         Edit Profile
@@ -54,7 +51,16 @@
                         Create Study Group
                     </a>
 
-                </nav>
+
+                <form action="/student/logout" method="POST">
+                    <button type="submit" class="nav-link"
+                        style="width:100%; background:transparent;
+                        border:0; cursor:pointer; text-align:left;">
+                        <i data-lucide="log-out"></i>
+                        Log Out
+                    </button>
+                </form>
+</nav>
 
             </div>
 
@@ -294,7 +300,7 @@
 
                         <div class="profile-form-actions">
 
-                            <a href="/student/edit-profile?id=${student.id?c}"
+                            <a href="/student/edit-profile"
                                class="profile-cancel">
                                 Cancel
                             </a>
